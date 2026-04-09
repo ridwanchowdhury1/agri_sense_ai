@@ -1476,31 +1476,31 @@ input[type=range]::-webkit-slider-thumb {
     <div class="section" id="sec-chat">
       <div class="chat-section">
         <div class="chat-header">
-          <div class="section-title" style="padding:0;margin-bottom:10px;">AI Farm Assistant</div>
+          <div class="section-title" style="padding:0;margin-bottom:10px;">এআই কৃষি সহায়ক</div>
           <div class="chat-bot-info card-glass" style="border-radius:14px;">
             <div class="bot-avatar">🤖</div>
             <div>
-              <div class="bot-name">AgriBot</div>
-              <div class="bot-status">● Online — Analyzing your farm data</div>
+              <div class="bot-name">আগ্রিবট</div>
+              <div class="bot-status">● অনলাইন — আপনার খামার ডেটা বিশ্লেষণ করছে</div>
             </div>
           </div>
         </div>
 
         <div class="chat-messages" id="chat-messages">
-          <div class="msg bot">👋 Hello! I'm AgriBot, your AI farming assistant. I can help with soil health, irrigation, crop advice, and market info. How can I help you today?</div>
+          <div class="msg bot">👋 হ্যালো! আমি আগ্রিবট, আপনার এআই কৃষি সহায়ক। আমি মাটির স্বাস্থ্য, সেচ, ফসলের পরামর্শ এবং বাজার তথ্যে সাহায্য করতে পারি। আজ আপনাকে কীভাবে সাহায্য করতে পারি?</div>
         </div>
 
         <div class="chat-quick-btns">
-          <button class="quick-btn" onclick="sendQuick('Check soil')">🌱 Soil check</button>
-          <button class="quick-btn" onclick="sendQuick('Weather update')">☁️ Weather</button>
-          <button class="quick-btn" onclick="sendQuick('Irrigation advice')">💧 Irrigation</button>
-          <button class="quick-btn" onclick="sendQuick('Fertilizer recommendation')">🌿 Fertilizer</button>
-          <button class="quick-btn" onclick="sendQuick('Pest alert')">🐛 Pests</button>
-          <button class="quick-btn" onclick="sendQuick('Market prices')">📈 Prices</button>
+          <button class="quick-btn" onclick="sendQuick('Check soil')">🌱 মাটি পরীক্ষা</button>
+          <button class="quick-btn" onclick="sendQuick('Weather update')">☁️ আবহাওয়া</button>
+          <button class="quick-btn" onclick="sendQuick('Irrigation advice')">💧 সেচ পরামর্শ</button>
+          <button class="quick-btn" onclick="sendQuick('Fertilizer recommendation')">🌿 সার সুপারিশ</button>
+          <button class="quick-btn" onclick="sendQuick('Pest alert')">🐛 কীটপতঙ্গ</button>
+          <button class="quick-btn" onclick="sendQuick('Market prices')">📈 দাম</button>
         </div>
 
         <div class="chat-input-row">
-          <input type="text" class="chat-input" id="chat-input" placeholder="Ask anything about your farm..." onkeydown="if(event.key==='Enter') sendChat()">
+          <input type="text" class="chat-input" id="chat-input" placeholder="আপনার খামার সম্পর্কে যেকোনো কিছু জিজ্ঞাসা করুন..." onkeydown="if(event.key==='Enter') sendChat()">
           <button class="chat-send" onclick="sendChat()">➤</button>
         </div>
       </div>
@@ -1520,7 +1520,7 @@ input[type=range]::-webkit-slider-thumb {
     </button>
     <button class="nav-btn" onclick="switchTab('chat',this)">
       <div class="nav-icon">🤖</div>
-      <div class="nav-label">AgriBot</div>
+      <div class="nav-label">আগ্রিবট</div>
     </button>
     <button class="nav-btn" onclick="switchTab('water',this)">
       <div class="nav-icon">💧</div>
@@ -1550,7 +1550,7 @@ const farmData = {
   temperature: 29,
   humidity: 72,
   npk: { N: 70, P: 45, K: 60 },
-  weather: { icon:'⛅', desc:'Partly Cloudy', temp:29, hum:72, wind:12, rain:15 },
+  weather: { icon:'⛅', desc:'আংশিক মেঘলা', temp:29, hum:72, wind:12, rain:15 },
   alerts: [],
   storage: [],
   market: [
@@ -1612,11 +1612,11 @@ function updateSensors() {
 
 function updateWeather() {
   const weathers = [
-    { icon:'☀️', desc:'Sunny', rain:5 },
-    { icon:'⛅', desc:'Partly Cloudy', rain:15 },
-    { icon:'🌧', desc:'Light Rain', rain:75 },
-    { icon:'🌩', desc:'Thunderstorm', rain:90 },
-    { icon:'🌫', desc:'Foggy', rain:20 },
+    { icon:'☀️', desc:'রৌদ্রোজ্জ্বল', rain:5 },
+    { icon:'⛅', desc:'আংশিক মেঘলা', rain:15 },
+    { icon:'🌧', desc:'হালকা বৃষ্টি', rain:75 },
+    { icon:'🌩', desc:'বজ্রঝড়', rain:90 },
+    { icon:'🌫', desc:'কুয়াশাচ্ছন্ন', rain:20 },
   ];
   if (Math.random() < 0.1) {
     const w = weathers[Math.floor(Math.random() * weathers.length)];
@@ -1644,25 +1644,25 @@ function computeAlerts() {
   const d = farmData;
 
   if (d.moisture < 30)
-    alerts.push({ type:'red', msg:'⚠️ Critical: Soil moisture very low (' + d.moisture + '%). Irrigate immediately!' });
+    alerts.push({ type:'red', msg:'⚠️ গুরুতর: মাটির আর্দ্রতা খুব কম (' + d.moisture + '%). তাৎক্ষণিক সেচ করুন!' });
   else if (d.moisture < 45)
-    alerts.push({ type:'yellow', msg:'💧 Moisture below optimal (' + d.moisture + '%). Consider irrigation soon.' });
+    alerts.push({ type:'yellow', msg:'💧 আর্দ্রতা সর্বোত্তমের নীচে (' + d.moisture + '%). শীঘ্রই সেচ বিবেচনা করুন।' });
   else
-    alerts.push({ type:'green', msg:'✅ Soil moisture is healthy at ' + d.moisture + '%' });
+    alerts.push({ type:'green', msg:'✅ মাটির আর্দ্রতা ' + d.moisture + '% এ স্বাস্থ্যকর' });
 
   if (d.npk.N < 35)
-    alerts.push({ type:'red', msg:'🌿 Nitrogen very low! Apply urea or compost fertilizer.' });
+    alerts.push({ type:'red', msg:'🌿 নাইট্রোজেন খুব কম! ইউরিয়া বা কম্পোস্ট সার প্রয়োগ করুন।' });
   else if (d.npk.P < 35)
-    alerts.push({ type:'yellow', msg:'🟡 Phosphorus level dropping. Apply phosphate fertilizer.' });
+    alerts.push({ type:'yellow', msg:'🟡 ফসফরাস স্তর কমছে। ফসফেট সার প্রয়োগ করুন।' });
 
   if (d.temperature > 38)
-    alerts.push({ type:'red', msg:'🌡️ High heat stress (' + d.temperature + '°C). Increase watering frequency.' });
+    alerts.push({ type:'red', msg:'🌡️ উচ্চ তাপ চাপ (' + d.temperature + '°C). সেচের ফ্রিকোয়েন্সি বাড়ান।' });
 
   if (d.weather.rain > 70)
-    alerts.push({ type:'yellow', msg:'🌧 Heavy rain forecast. Disable irrigation to avoid waterlogging.' });
+    alerts.push({ type:'yellow', msg:'🌧 ভারী বৃষ্টির পূর্বাভাস। জলাবদ্ধতা এড়াতে সেচ বন্ধ করুন।' });
 
-  if (d.weather.desc === 'Thunderstorm')
-    alerts.push({ type:'red', msg:'⛈ Storm alert! Protect sensitive crops and equipment.' });
+  if (d.weather.desc === 'বজ্রঝড়')
+    alerts.push({ type:'red', msg:'⛈ ঝড় সতর্কতা! সংবেদনশীল ফসল এবং সরঞ্জাম রক্ষা করুন।' });
 
   farmData.alerts = alerts;
   renderAlerts();
@@ -1778,23 +1778,23 @@ function predictYield() {
 // CHATBOT
 // ═══════════════════════════════════════════════
 const chatResponses = [
-  { keys:['soil','check','moisture'], reply: () => '🌱 Current soil moisture is ' + farmData.moisture + '%. ' + (farmData.moisture<35?'⚠️ This is LOW — irrigation is recommended right away!':farmData.moisture<55?'It\'s a bit dry. Consider irrigating soon.':'✅ Moisture is in the optimal range — your crops are happy!') },
-  { keys:['water','irrigat','dry'], reply:()=>`💧 Soil moisture is currently ${farmData.moisture}%. ${farmData.moisture < 40 ? 'Irrigation is urgently needed. Switch to the Water tab to activate your system.' : 'Moisture is acceptable, but monitor closely.'}` },
-  { keys:['weather','rain','forecast'], reply:()=>`${farmData.weather.icon} Today: ${farmData.weather.desc}. Temp: ${farmData.weather.temp}°C, Humidity: ${farmData.weather.hum}%. ${farmData.weather.rain > 60 ? '🌧 Rain is likely — you may not need irrigation today.' : 'No significant rain expected.'}` },
-  { keys:['fertiliz','npk','nutrient'], reply:()=>`🌿 NPK Status — Nitrogen: ${farmData.npk.N}% | Phosphorus: ${farmData.npk.P}% | Potassium: ${farmData.npk.K}%. ${farmData.npk.N<35?'⚠️ Nitrogen is low — apply urea fertilizer.':farmData.npk.P<35?'⚠️ Phosphorus is low — apply DAP fertilizer.':'✅ Nutrient levels are balanced.'}` },
-  { keys:['pest','insect','bug','disease'], reply:'🐛 No active pest alerts detected. Recommend weekly scouting. Watch for aphids and stem borers during humid weather. Use neem oil spray as a preventive measure.' },
-  { keys:['market','price','sell'], reply:()=>`📈 Today\'s top prices: Rice ৳42/kg (HIGH demand), Tomato ৳55/kg (HIGH demand), Wheat ৳35/kg. Visit the Market tab to sell your produce!` },
-  { keys:['yield','harvest','predict'], reply:'📊 Go to the Yield AI tab and enter your crop details for a personalized harvest prediction using our AI model based on your live sensor data!' },
-  { keys:['hello','hi','hey'], reply:'👋 Hello! I\'m AgriBot, your smart farming assistant. Ask me anything about your soil, water, crops, weather, or market prices.' },
-  { keys:['help','what can'], reply:'🤖 I can help with:\n• Soil & moisture analysis\n• Irrigation advice\n• Fertilizer recommendations\n• Weather updates\n• Pest & disease alerts\n• Market prices & selling tips\nJust type your question!' },
-  { keys:['temperature','heat','hot','cold'], reply:()=>`🌡️ Current temperature is ${farmData.temperature}°C. ${farmData.temperature>38?'⚠️ High heat stress detected! Increase irrigation frequency and consider mulching.':farmData.temperature<18?'❄️ Temperature is cool. Reduce watering to prevent root rot.':'✅ Temperature is within a comfortable range for most crops.'}` },
+  { keys:['soil','check','moisture'], reply: () => '🌱 বর্তমান মাটির আর্দ্রতা ' + farmData.moisture + '%. ' + (farmData.moisture<35?'⚠️ এটি কম — তাৎক্ষণিক সেচ প্রয়োজন!':farmData.moisture<55?'এটি একটু শুষ্ক। শীঘ্রই সেচ বিবেচনা করুন।':'✅ আর্দ্রতা সর্বোত্তম পরিসরে — আপনার ফসল খুশি!') },
+  { keys:['water','irrigat','dry'], reply:()=>`💧 মাটির আর্দ্রতা বর্তমানে ${farmData.moisture}%. ${farmData.moisture < 40 ? 'সেচ জরুরীভাবে প্রয়োজন। আপনার সিস্টেম চালু করতে ওয়াটার ট্যাবে যান।' : 'আর্দ্রতা গ্রহণযোগ্য, কিন্তু ঘনিষ্ঠভাবে পর্যবেক্ষণ করুন।'}` },
+  { keys:['weather','rain','forecast'], reply:()=>`${farmData.weather.icon} আজ: ${farmData.weather.desc}. তাপমাত্রা: ${farmData.weather.temp}°C, আর্দ্রতা: ${farmData.weather.hum}%. ${farmData.weather.rain > 60 ? '🌧 বৃষ্টি সম্ভাবনা — আজ সেচের প্রয়োজন নাও হতে পারে।' : 'কোনো উল্লেখযোগ্য বৃষ্টি আশা করা হচ্ছে না।'}` },
+  { keys:['fertiliz','npk','nutrient'], reply:()=>`🌿 এনপিকে স্ট্যাটাস — নাইট্রোজেন: ${farmData.npk.N}% | ফসফরাস: ${farmData.npk.P}% | পটাশিয়াম: ${farmData.npk.K}%. ${farmData.npk.N<35?'⚠️ নাইট্রোজেন কম — ইউরিয়া সার প্রয়োগ করুন।':farmData.npk.P<35?'⚠️ ফসফরাস কম — ডিএপি সার প্রয়োগ করুন।':'✅ পুষ্টি স্তর ভারসাম্যপূর্ণ।'}` },
+  { keys:['pest','insect','bug','disease'], reply:'🐛 কোনো সক্রিয় কীটপতঙ্গ সতর্কতা সনাক্ত হয়নি। সাপ্তাহিক পরিদর্শন সুপারিশ করা হয়। আর্দ্র আবহাওয়ায় এফিডস এবং স্টেম বোরারের জন্য দেখুন। প্রতিরোধক ব্যবস্থা হিসেবে নিম তেল স্প্রে ব্যবহার করুন।' },
+  { keys:['market','price','sell'], reply:()=>`📈 আজকের শীর্ষ দাম: ধান ৳42/কেজি (উচ্চ চাহিদা), টমেটো ৳55/কেজি (উচ্চ চাহিদা), গম ৳35/কেজি। আপনার ফসল বিক্রি করতে মার্কেট ট্যাবে যান!` },
+  { keys:['yield','harvest','predict'], reply:'📊 আপনার লাইভ সেন্সর ডেটার ভিত্তিতে ব্যক্তিগত ফসল ভবিষ্যদ্বাণী পেতে ইয়েল্ড এআই ট্যাবে যান এবং আপনার ফসলের বিবরণ লিখুন!' },
+  { keys:['hello','hi','hey'], reply:'👋 হ্যালো! আমি আগ্রিবট, আপনার স্মার্ট কৃষি সহায়ক। আপনার মাটি, জল, ফসল, আবহাওয়া বা বাজার দাম সম্পর্কে যেকোনো কিছু জিজ্ঞাসা করুন।' },
+  { keys:['help','what can'], reply:'🤖 আমি সাহায্য করতে পারি:\n• মাটি এবং আর্দ্রতা বিশ্লেষণ\n• সেচ পরামর্শ\n• সার সুপারিশ\n• আবহাওয়া আপডেট\n• কীটপতঙ্গ এবং রোগ সতর্কতা\n• বাজার দাম এবং বিক্রয় টিপস\nশুধু আপনার প্রশ্ন টাইপ করুন!' },
+  { keys:['temperature','heat','hot','cold'], reply:()=>`🌡️ বর্তমান তাপমাত্রা ${farmData.temperature}°C। ${farmData.temperature>38?'⚠️ উচ্চ তাপ চাপ সনাক্ত! সেচের ফ্রিকোয়েন্সি বাড়ান এবং মালচিং বিবেচনা করুন।':farmData.temperature<18?'❄️ তাপমাত্রা ঠান্ডা। রুট রট প্রতিরোধ করতে জল কমান।':'✅ তাপমাত্রা বেশিরভাগ ফসলের জন্য আরামদায়ক পরিসরে।'}` },
 ];
 
 const fallbacks = [
-  '🌾 I\'m analyzing your farm data... Could you rephrase that question?',
-  '🤖 Good question! Try asking about soil, water, fertilizer, pests, weather, or market prices.',
-  '💡 Tip: Use the quick buttons below for common queries!',
-  '📡 Still learning! Ask me about your soil health, irrigation needs, or market prices.',
+  '🌾 আমি আপনার খামার ডেটা বিশ্লেষণ করছি... এই প্রশ্নটি পুনরায় বর্ণনা করতে পারেন?',
+  '🤖 ভালো প্রশ্ন! মাটি, জল, সার, কীটপতঙ্গ, আবহাওয়া বা বাজার দাম সম্পর্কে জিজ্ঞাসা করার চেষ্টা করুন।',
+  '💡 টিপ: সাধারণ প্রশ্নের জন্য নীচের কুইক বাটনগুলি ব্যবহার করুন!',
+  '📡 এখনও শিখছি! আপনার মাটির স্বাস্থ্য, সেচের প্রয়োজনীয়তা বা বাজার দাম সম্পর্কে জিজ্ঞাসা করুন।',
 ];
 
 function getBotReply(msg) {
