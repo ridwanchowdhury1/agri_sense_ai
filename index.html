@@ -1,0 +1,2020 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AgriSense — Smart Farm Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --g1: #1B5E20;
+  --g2: #2E7D32;
+  --g3: #388E3C;
+  --g4: #4CAF50;
+  --g5: #66BB6A;
+  --g6: #A5D6A7;
+  --g7: #E8F5E9;
+  --brown: #8D6E63;
+  --brown2: #6D4C41;
+  --red: #E53935;
+  --yellow: #FDD835;
+  --blue: #1565C0;
+  --blue2: #42A5F5;
+  --sky: #B3E5FC;
+  --dark: #0a1a0b;
+  --dark2: #0f2210;
+  --card: rgba(255,255,255,0.06);
+  --card-border: rgba(102,187,106,0.18);
+  --text: #e8f5e9;
+  --text2: #a5d6a7;
+  --text3: #4CAF50;
+  --radius: 16px;
+  --shadow: 0 4px 32px rgba(0,0,0,0.35);
+  --font: 'Sora', sans-serif;
+  --mono: 'Space Mono', monospace;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  font-family: var(--font);
+  background: var(--dark);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+body::before {
+  content:'';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 50% at 20% 10%, rgba(27,94,32,0.35) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 80% 80%, rgba(46,125,50,0.2) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 30% at 60% 30%, rgba(141,110,99,0.08) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.app {
+  max-width: 430px;
+  margin: 0 auto;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  z-index: 1;
+}
+
+/* ── HEADER ── */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px 12px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(10,26,11,0.85);
+  backdrop-filter: blur(20px);
+  border-bottom: 0.5px solid var(--card-border);
+}
+
+.header-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.logo-icon {
+  width: 32px; height: 32px;
+  background: linear-gradient(135deg, var(--g3), var(--g5));
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+}
+
+.logo-text {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+  color: var(--text);
+}
+
+.logo-text span { color: var(--g5); }
+
+.header-right { display: flex; align-items: center; gap: 10px; }
+
+.live-badge {
+  display: flex; align-items: center; gap: 5px;
+  background: rgba(76,175,80,0.15);
+  border: 0.5px solid var(--g4);
+  border-radius: 20px;
+  padding: 3px 10px;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--g5);
+  font-family: var(--mono);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.live-dot {
+  width: 6px; height: 6px;
+  background: var(--g4);
+  border-radius: 50%;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%,100% { opacity:1; transform: scale(1); }
+  50% { opacity:0.5; transform: scale(0.8); }
+}
+
+.avatar {
+  width: 32px; height: 32px;
+  background: linear-gradient(135deg, var(--brown2), var(--brown));
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 700; color: #fff;
+}
+
+/* ── SCROLL AREA ── */
+.scroll-area {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0 0 90px;
+  scroll-behavior: smooth;
+}
+
+.scroll-area::-webkit-scrollbar { display: none; }
+
+/* ── SECTIONS ── */
+.section { display: none; }
+.section.active { display: block; }
+
+/* ── BOTTOM NAV ── */
+.bottom-nav {
+  position: fixed;
+  bottom: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 430px;
+  background: rgba(10,26,11,0.92);
+  backdrop-filter: blur(24px);
+  border-top: 0.5px solid var(--card-border);
+  display: flex;
+  z-index: 200;
+  padding: 6px 0 max(6px, env(safe-area-inset-bottom));
+}
+
+.nav-btn {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 6px 4px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  position: relative;
+}
+
+.nav-btn.active .nav-icon { color: var(--g5); transform: translateY(-2px); }
+.nav-btn.active .nav-label { color: var(--g5); }
+
+.nav-btn.active::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 24px; height: 2px;
+  background: var(--g5);
+  border-radius: 0 0 3px 3px;
+}
+
+.nav-icon {
+  font-size: 18px;
+  color: var(--text2);
+  transition: all 0.25s ease;
+  line-height: 1;
+}
+
+.nav-label {
+  font-size: 9px;
+  font-weight: 600;
+  color: rgba(165,214,167,0.5);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  transition: color 0.25s ease;
+}
+
+/* ── CARD STYLES ── */
+.card {
+  background: var(--card);
+  border: 0.5px solid var(--card-border);
+  border-radius: var(--radius);
+  backdrop-filter: blur(12px);
+  overflow: hidden;
+}
+
+.card-glass {
+  background: rgba(255,255,255,0.04);
+  border: 0.5px solid rgba(102,187,106,0.22);
+  border-radius: var(--radius);
+  backdrop-filter: blur(16px);
+}
+
+.section-pad { padding: 16px 16px 0; }
+
+/* ── SECTION TITLE ── */
+.section-title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text3);
+  font-family: var(--mono);
+  margin-bottom: 12px;
+  display: flex; align-items: center; gap: 8px;
+}
+
+.section-title::after {
+  content: '';
+  flex: 1;
+  height: 0.5px;
+  background: linear-gradient(90deg, var(--g3), transparent);
+}
+
+/* ═══ DASHBOARD ═══ */
+.greeting-block {
+  padding: 20px 16px 0;
+  margin-bottom: 16px;
+}
+
+.greeting-sub {
+  font-size: 11px;
+  color: var(--text2);
+  font-family: var(--mono);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.greeting-main {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.2;
+}
+
+.greeting-main span { color: var(--g5); }
+
+/* Weather Banner */
+.weather-banner {
+  margin: 0 16px 16px;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.weather-left { display: flex; align-items: center; gap: 12px; }
+.weather-icon { font-size: 32px; line-height: 1; }
+
+.weather-temp {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text);
+  font-family: var(--mono);
+  line-height: 1;
+}
+
+.weather-desc {
+  font-size: 11px;
+  color: var(--text2);
+  margin-top: 2px;
+}
+
+.weather-details {
+  display: flex; flex-direction: column; gap: 4px;
+  text-align: right;
+}
+
+.weather-stat {
+  font-size: 11px;
+  color: var(--text2);
+  font-family: var(--mono);
+}
+
+.weather-stat span { color: var(--text); font-weight: 600; }
+
+/* Sensor Grid */
+.sensor-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding: 0 16px;
+  margin-bottom: 16px;
+}
+
+.sensor-card {
+  padding: 14px;
+  position: relative;
+  overflow: hidden;
+}
+
+.sensor-card::before {
+  content: '';
+  position: absolute;
+  top: -10px; right: -10px;
+  width: 60px; height: 60px;
+  border-radius: 50%;
+  opacity: 0.06;
+}
+
+.sensor-card.moisture::before { background: var(--blue2); }
+.sensor-card.npk::before { background: var(--g4); }
+.sensor-card.temp::before { background: #FF7043; }
+.sensor-card.humid::before { background: var(--sky); }
+
+.sensor-label {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--text2);
+  font-family: var(--mono);
+  margin-bottom: 6px;
+}
+
+.sensor-value {
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1;
+  font-family: var(--mono);
+  margin-bottom: 8px;
+}
+
+.sensor-card.moisture .sensor-value { color: var(--blue2); }
+.sensor-card.temp .sensor-value { color: #FF7043; }
+.sensor-card.humid .sensor-value { color: var(--sky); }
+.sensor-card.npk .sensor-value { color: var(--g5); font-size: 18px; }
+
+.sensor-unit {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--text2);
+  margin-left: 2px;
+}
+
+.progress-bar {
+  height: 3px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 10px;
+  transition: width 1s ease;
+}
+
+.moisture .progress-fill { background: linear-gradient(90deg, var(--blue), var(--blue2)); }
+.temp .progress-fill { background: linear-gradient(90deg, #E64A19, #FF7043); }
+.humid .progress-fill { background: linear-gradient(90deg, #0277BD, var(--sky)); }
+
+/* NPK mini bars */
+.npk-bars { display: flex; gap: 6px; align-items: flex-end; margin-top: 4px; }
+.npk-bar-wrap { display: flex; flex-direction: column; align-items: center; gap: 3px; flex: 1; }
+.npk-bar-track { width: 100%; height: 28px; background: rgba(255,255,255,0.06); border-radius: 4px; overflow: hidden; display: flex; align-items: flex-end; }
+.npk-bar-fill { width: 100%; border-radius: 4px; transition: height 1s ease; }
+.npk-label { font-size: 8px; font-family: var(--mono); font-weight: 700; color: var(--text2); }
+
+/* Alerts */
+.alerts-section { padding: 0 16px; margin-bottom: 16px; }
+
+.alert-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  margin-bottom: 8px;
+  border: 0.5px solid transparent;
+  animation: slideIn 0.4s ease forwards;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+@keyframes slideIn {
+  from { opacity:0; transform: translateX(-12px); }
+  to { opacity:1; transform: translateX(0); }
+}
+
+.alert-item.red { background: rgba(229,57,53,0.12); border-color: rgba(229,57,53,0.3); color: #EF9A9A; }
+.alert-item.yellow { background: rgba(253,216,53,0.1); border-color: rgba(253,216,53,0.25); color: #FFF176; }
+.alert-item.green { background: rgba(76,175,80,0.1); border-color: rgba(76,175,80,0.25); color: var(--g5); }
+
+.alert-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.alert-item.red .alert-dot { background: var(--red); }
+.alert-item.yellow .alert-dot { background: var(--yellow); }
+.alert-item.green .alert-dot { background: var(--g4); }
+
+/* Field Map */
+.field-map-wrap { padding: 0 16px 16px; }
+
+.field-canvas-wrap {
+  padding: 14px;
+}
+
+.field-canvas-title {
+  font-size: 10px;
+  font-family: var(--mono);
+  font-weight: 700;
+  color: var(--g5);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+
+.field-grid {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 3px;
+}
+
+.field-cell {
+  aspect-ratio: 1;
+  border-radius: 3px;
+  transition: all 0.8s ease;
+  cursor: pointer;
+  position: relative;
+}
+
+.field-cell:hover { transform: scale(1.2); z-index: 2; }
+
+.field-legend {
+  display: flex;
+  gap: 12px;
+  margin-top: 10px;
+  justify-content: center;
+}
+
+.legend-item {
+  display: flex; align-items: center; gap: 5px;
+  font-size: 9px; color: var(--text2); font-family: var(--mono);
+}
+
+.legend-dot { width: 8px; height: 8px; border-radius: 2px; }
+
+/* ═══ YIELD PREDICTION ═══ */
+.yield-section { padding: 16px; }
+
+.yield-form { display: flex; flex-direction: column; gap: 14px; margin-bottom: 20px; }
+
+.form-group label {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--text2);
+  font-family: var(--mono);
+  margin-bottom: 6px;
+}
+
+.form-control {
+  width: 100%;
+  background: rgba(255,255,255,0.05);
+  border: 0.5px solid var(--card-border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.form-control:focus { border-color: var(--g4); }
+.form-control option { background: var(--dark2); }
+
+select.form-control {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2366BB6A' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 36px;
+  cursor: pointer;
+}
+
+.predict-btn {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(135deg, var(--g2), var(--g3));
+  border: none;
+  border-radius: 12px;
+  color: #fff;
+  font-family: var(--font);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  letter-spacing: 0.3px;
+  position: relative;
+  overflow: hidden;
+}
+
+.predict-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--g3), var(--g4));
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+
+.predict-btn:hover::before { opacity: 1; }
+.predict-btn:active { transform: scale(0.98); }
+
+.predict-btn span { position: relative; z-index: 1; }
+
+/* Yield Result */
+.yield-result {
+  padding: 20px;
+  text-align: center;
+  display: none;
+}
+
+.yield-result.show { display: block; animation: fadeUp 0.5s ease; }
+
+@keyframes fadeUp {
+  from { opacity:0; transform: translateY(16px); }
+  to { opacity:1; transform: translateY(0); }
+}
+
+.yield-number {
+  font-size: 52px;
+  font-weight: 700;
+  font-family: var(--mono);
+  color: var(--g5);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.yield-unit { font-size: 18px; color: var(--text2); }
+.yield-label { font-size: 12px; color: var(--text2); margin-top: 4px; font-family: var(--mono); text-transform: uppercase; letter-spacing: 1px; }
+
+/* Yield Graph bars */
+.yield-graph {
+  display: flex;
+  gap: 6px;
+  align-items: flex-end;
+  height: 80px;
+  margin-top: 20px;
+  padding: 0 10px;
+}
+
+.yield-bar-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.yield-bar {
+  width: 100%;
+  border-radius: 4px 4px 0 0;
+  background: linear-gradient(180deg, var(--g4), var(--g2));
+  transition: height 1s cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: relative;
+}
+
+.yield-bar.current { background: linear-gradient(180deg, var(--g5), var(--g3)); }
+
+.yield-bar-label { font-size: 8px; color: var(--text2); font-family: var(--mono); }
+
+/* ═══ CHATBOT ═══ */
+.chat-section { display: flex; flex-direction: column; height: calc(100vh - 130px); }
+
+.chat-header { padding: 16px 16px 0; }
+
+.chat-bot-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  margin-bottom: 14px;
+}
+
+.bot-avatar {
+  width: 44px; height: 44px;
+  background: linear-gradient(135deg, var(--g1), var(--g3));
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px;
+  border: 2px solid rgba(102,187,106,0.3);
+  flex-shrink: 0;
+}
+
+.bot-name { font-size: 15px; font-weight: 700; color: var(--text); }
+.bot-status { font-size: 11px; color: var(--g5); font-family: var(--mono); }
+
+.chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.chat-messages::-webkit-scrollbar { display: none; }
+
+.msg {
+  max-width: 82%;
+  padding: 10px 14px;
+  border-radius: 16px;
+  font-size: 13px;
+  line-height: 1.5;
+  animation: msgIn 0.3s ease;
+}
+
+@keyframes msgIn {
+  from { opacity:0; transform: scale(0.92) translateY(6px); }
+  to { opacity:1; transform: scale(1) translateY(0); }
+}
+
+.msg.bot {
+  align-self: flex-start;
+  background: rgba(46,125,50,0.2);
+  border: 0.5px solid rgba(102,187,106,0.2);
+  border-bottom-left-radius: 4px;
+  color: var(--text);
+}
+
+.msg.user {
+  align-self: flex-end;
+  background: linear-gradient(135deg, rgba(27,94,32,0.7), rgba(46,125,50,0.6));
+  border: 0.5px solid rgba(102,187,106,0.3);
+  border-bottom-right-radius: 4px;
+  color: #fff;
+}
+
+.chat-quick-btns {
+  display: flex;
+  gap: 6px;
+  padding: 10px 16px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  flex-shrink: 0;
+}
+
+.quick-btn {
+  flex-shrink: 0;
+  padding: 7px 12px;
+  background: rgba(255,255,255,0.05);
+  border: 0.5px solid var(--card-border);
+  border-radius: 20px;
+  color: var(--text2);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: var(--font);
+  white-space: nowrap;
+}
+
+.quick-btn:hover, .quick-btn:active {
+  background: rgba(76,175,80,0.15);
+  border-color: var(--g4);
+  color: var(--g5);
+}
+
+.chat-input-row {
+  display: flex;
+  gap: 8px;
+  padding: 10px 16px;
+  border-top: 0.5px solid var(--card-border);
+  flex-shrink: 0;
+}
+
+.chat-input {
+  flex: 1;
+  background: rgba(255,255,255,0.05);
+  border: 0.5px solid var(--card-border);
+  border-radius: 24px;
+  padding: 11px 16px;
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.chat-input:focus { border-color: var(--g4); }
+.chat-input::placeholder { color: rgba(165,214,167,0.35); }
+
+.chat-send {
+  width: 42px; height: 42px;
+  background: linear-gradient(135deg, var(--g2), var(--g3));
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+
+.chat-send:hover { transform: scale(1.08); }
+.chat-send:active { transform: scale(0.95); }
+
+/* ═══ IRRIGATION ═══ */
+.irrigation-section { padding: 16px; }
+
+.irrig-status {
+  text-align: center;
+  padding: 24px;
+  margin-bottom: 16px;
+  position: relative;
+  overflow: hidden;
+}
+
+.water-icon-big {
+  font-size: 56px;
+  margin-bottom: 8px;
+  display: block;
+  transition: all 0.5s ease;
+}
+
+.water-icon-big.flowing { animation: waterFlow 1s ease-in-out infinite; }
+
+@keyframes waterFlow {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.08) rotate(-3deg); }
+}
+
+.irrig-label { font-size: 13px; color: var(--text2); font-family: var(--mono); text-transform: uppercase; letter-spacing: 1px; }
+
+.water-ripple {
+  position: absolute;
+  bottom: 10px; left: 50%; transform: translateX(-50%);
+  width: 80px; height: 12px;
+}
+
+.ripple-ring {
+  position: absolute;
+  left: 50%; top: 50%; transform: translate(-50%,-50%);
+  border: 1.5px solid rgba(66,165,245,0.4);
+  border-radius: 50%;
+  animation: ripple 2s ease-out infinite;
+  opacity: 0;
+}
+
+.ripple-ring:nth-child(2) { animation-delay: 0.5s; }
+.ripple-ring:nth-child(3) { animation-delay: 1s; }
+
+@keyframes ripple {
+  0% { width:0; height:0; opacity:0.8; }
+  100% { width:80px; height:20px; opacity:0; }
+}
+
+/* Toggle Switch */
+.toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px;
+  margin-bottom: 10px;
+}
+
+.toggle-label { font-size: 14px; font-weight: 600; color: var(--text); }
+.toggle-sub { font-size: 11px; color: var(--text2); margin-top: 2px; font-family: var(--mono); }
+
+.toggle-switch {
+  position: relative;
+  width: 52px; height: 28px;
+}
+
+.toggle-switch input { opacity:0; width:0; height:0; position:absolute; }
+
+.toggle-slider {
+  position: absolute;
+  inset: 0;
+  background: rgba(255,255,255,0.1);
+  border-radius: 14px;
+  cursor: pointer;
+  transition: background 0.3s;
+  border: 0.5px solid rgba(255,255,255,0.1);
+}
+
+.toggle-slider::before {
+  content: '';
+  position: absolute;
+  width: 22px; height: 22px;
+  left: 3px; top: 3px;
+  background: #fff;
+  border-radius: 50%;
+  transition: transform 0.3s;
+}
+
+.toggle-switch input:checked + .toggle-slider { background: var(--g3); border-color: var(--g4); }
+.toggle-switch input:checked + .toggle-slider::before { transform: translateX(24px); }
+
+/* Slider */
+.slider-group {
+  padding: 14px;
+  margin-bottom: 10px;
+}
+
+.slider-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.slider-name { font-size: 13px; font-weight: 600; color: var(--text); }
+.slider-val {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--g5);
+  font-family: var(--mono);
+  background: rgba(76,175,80,0.12);
+  padding: 2px 10px;
+  border-radius: 20px;
+}
+
+input[type=range] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  height: 4px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 10px;
+  outline: none;
+}
+
+input[type=range]::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 20px; height: 20px;
+  background: linear-gradient(135deg, var(--g3), var(--g5));
+  border-radius: 50%;
+  cursor: pointer;
+  border: 2px solid var(--dark);
+  box-shadow: 0 0 8px rgba(76,175,80,0.4);
+}
+
+.auto-mode-btn {
+  width: 100%;
+  padding: 14px;
+  background: rgba(27,94,32,0.3);
+  border: 1px solid var(--g3);
+  border-radius: 12px;
+  color: var(--g5);
+  font-family: var(--font);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  margin-top: 6px;
+}
+
+.auto-mode-btn:hover { background: rgba(27,94,32,0.5); }
+.auto-mode-btn.active { background: var(--g2); border-color: var(--g4); color: #fff; }
+
+/* ═══ STORAGE ═══ */
+.storage-section { padding: 16px; }
+
+.storage-add {
+  display: flex; gap: 8px;
+  margin-bottom: 16px;
+}
+
+.storage-input {
+  flex: 1;
+}
+
+.storage-qty {
+  width: 80px;
+}
+
+.add-btn {
+  padding: 12px 14px;
+  background: linear-gradient(135deg, var(--g2), var(--g3));
+  border: none;
+  border-radius: 10px;
+  color: #fff;
+  font-size: 20px;
+  cursor: pointer;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+
+.add-btn:hover { transform: scale(1.05); }
+.add-btn:active { transform: scale(0.95); }
+
+.storage-list { display: flex; flex-direction: column; gap: 10px; }
+
+.storage-item {
+  padding: 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  animation: slideIn 0.4s ease;
+}
+
+.storage-crop-icon { font-size: 24px; flex-shrink: 0; }
+
+.storage-info { flex: 1; }
+.storage-crop-name { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 3px; }
+.storage-qty-text { font-size: 11px; color: var(--text2); font-family: var(--mono); }
+
+.spoilage-wrap { flex-shrink: 0; text-align: right; }
+
+.spoilage-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 700;
+  font-family: var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+}
+
+.spoilage-badge.safe { background: rgba(76,175,80,0.15); color: var(--g4); border: 0.5px solid rgba(76,175,80,0.3); }
+.spoilage-badge.warn { background: rgba(253,216,53,0.12); color: var(--yellow); border: 0.5px solid rgba(253,216,53,0.3); }
+.spoilage-badge.sell { background: rgba(229,57,53,0.12); color: #EF9A9A; border: 0.5px solid rgba(229,57,53,0.3); }
+
+.spoilage-days { font-size: 10px; color: var(--text2); font-family: var(--mono); }
+
+/* ═══ MARKETPLACE ═══ */
+.market-section { padding: 16px; }
+
+.market-summary {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.mkt-stat-card {
+  padding: 12px;
+  text-align: center;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.04);
+  border: 0.5px solid var(--card-border);
+}
+
+.mkt-stat-val {
+  font-size: 18px;
+  font-weight: 700;
+  font-family: var(--mono);
+  color: var(--text);
+  margin-bottom: 2px;
+}
+
+.mkt-stat-label { font-size: 9px; color: var(--text2); font-family: var(--mono); text-transform: uppercase; letter-spacing: 1px; }
+
+.market-list { display: flex; flex-direction: column; gap: 10px; }
+
+.market-item {
+  padding: 14px;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 12px;
+}
+
+.market-crop-icon { font-size: 28px; }
+
+.market-crop-name { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 3px; }
+
+.demand-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 20px;
+  font-size: 9px;
+  font-weight: 700;
+  font-family: var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.demand-badge.high { background: rgba(76,175,80,0.15); color: var(--g4); }
+.demand-badge.medium { background: rgba(253,216,53,0.12); color: var(--yellow); }
+.demand-badge.low { background: rgba(229,57,53,0.12); color: #EF9A9A; }
+
+.market-right { text-align: right; }
+.market-price {
+  font-size: 16px;
+  font-weight: 700;
+  font-family: var(--mono);
+  color: var(--text);
+  margin-bottom: 6px;
+}
+
+.sell-btn {
+  padding: 7px 14px;
+  background: linear-gradient(135deg, var(--g2), var(--g3));
+  border: none;
+  border-radius: 8px;
+  color: #fff;
+  font-family: var(--font);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.sell-btn:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(46,125,50,0.4); }
+.sell-btn:active { transform: scale(0.96); }
+
+/* Transaction toast */
+.toast {
+  position: fixed;
+  bottom: 100px;
+  left: 50%; transform: translateX(-50%);
+  background: linear-gradient(135deg, var(--g2), var(--g3));
+  color: #fff;
+  padding: 12px 20px;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+  z-index: 999;
+  animation: toastIn 0.4s ease, toastOut 0.4s ease 2.5s forwards;
+  white-space: nowrap;
+}
+
+@keyframes toastIn { from { opacity:0; transform: translate(-50%, 20px); } to { opacity:1; transform: translate(-50%, 0); } }
+@keyframes toastOut { from { opacity:1; } to { opacity:0; transform: translate(-50%, 10px); } }
+
+/* ═══ PROFILE ═══ */
+.profile-section { padding: 16px; }
+
+.profile-header {
+  padding: 20px;
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.profile-avatar {
+  width: 80px; height: 80px;
+  background: linear-gradient(135deg, var(--brown2), var(--brown));
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 32px;
+  font-weight: 700;
+  color: #fff;
+  margin: 0 auto 12px;
+  border: 2px solid rgba(141,110,99,0.4);
+}
+
+.profile-name { font-size: 20px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+.profile-sub { font-size: 12px; color: var(--text2); font-family: var(--mono); }
+
+.profile-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 1px;
+  background: var(--card-border);
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+.profile-stat {
+  padding: 14px;
+  background: var(--dark2);
+  text-align: center;
+}
+
+.profile-stat-val { font-size: 20px; font-weight: 700; font-family: var(--mono); color: var(--g5); }
+.profile-stat-label { font-size: 9px; color: var(--text2); font-family: var(--mono); text-transform: uppercase; margin-top: 2px; }
+
+.profile-menu { display: flex; flex-direction: column; gap: 2px; }
+
+.profile-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  background: rgba(255,255,255,0.03);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.2s;
+  border: 0.5px solid transparent;
+}
+
+.profile-menu-item:hover {
+  background: rgba(76,175,80,0.08);
+  border-color: var(--card-border);
+}
+
+.menu-icon { font-size: 18px; }
+.menu-text { flex: 1; font-size: 14px; color: var(--text); font-weight: 500; }
+.menu-arrow { font-size: 12px; color: var(--text2); }
+
+/* Responsive wider screens */
+@media (min-width: 430px) {
+  .app { box-shadow: 0 0 60px rgba(0,0,0,0.5); }
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-logo">
+      <div class="logo-icon">🌱</div>
+      <div class="logo-text">Agri<span>Sense</span></div>
+    </div>
+    <div class="header-right">
+      <div class="live-badge"><div class="live-dot"></div>LIVE</div>
+      <div class="avatar">KA</div>
+    </div>
+  </header>
+
+  <!-- SCROLL AREA -->
+  <div class="scroll-area">
+
+    <!-- ══════ DASHBOARD ══════ -->
+    <div class="section active" id="sec-home">
+      <div class="greeting-block">
+        <div class="greeting-sub">Good morning, Farmer</div>
+        <div class="greeting-main">Your fields are<br><span>looking healthy</span> 🌾</div>
+      </div>
+
+      <!-- Weather Banner -->
+      <div class="weather-banner card-glass">
+        <div class="weather-left">
+          <div class="weather-icon" id="wx-icon">⛅</div>
+          <div>
+            <div class="weather-temp" id="wx-temp">29<span class="sensor-unit">°C</span></div>
+            <div class="weather-desc" id="wx-desc">Partly Cloudy</div>
+          </div>
+        </div>
+        <div class="weather-details">
+          <div class="weather-stat">Humidity <span id="wx-hum">72%</span></div>
+          <div class="weather-stat">Wind <span id="wx-wind">12 km/h</span></div>
+          <div class="weather-stat">Rain <span id="wx-rain">15%</span></div>
+        </div>
+      </div>
+
+      <!-- Sensor Grid -->
+      <div class="section-pad">
+        <div class="section-title">Live Sensor Data</div>
+      </div>
+      <div class="sensor-grid">
+        <div class="sensor-card moisture card">
+          <div class="sensor-label">Soil Moisture</div>
+          <div class="sensor-value" id="moisture-val">62<span class="sensor-unit">%</span></div>
+          <div class="progress-bar"><div class="progress-fill" id="moisture-bar" style="width:62%"></div></div>
+        </div>
+        <div class="sensor-card temp card">
+          <div class="sensor-label">Temperature</div>
+          <div class="sensor-value" id="temp-val">29<span class="sensor-unit">°C</span></div>
+          <div class="progress-bar"><div class="progress-fill" id="temp-bar" style="width:58%"></div></div>
+        </div>
+        <div class="sensor-card humid card">
+          <div class="sensor-label">Air Humidity</div>
+          <div class="sensor-value" id="humid-val">72<span class="sensor-unit">%</span></div>
+          <div class="progress-bar"><div class="progress-fill" id="humid-bar" style="width:72%"></div></div>
+        </div>
+        <div class="sensor-card npk card">
+          <div class="sensor-label">NPK Levels</div>
+          <div class="npk-bars">
+            <div class="npk-bar-wrap">
+              <div class="npk-bar-track"><div class="npk-bar-fill" id="n-bar" style="height:70%;background:linear-gradient(180deg,#66BB6A,#2E7D32)"></div></div>
+              <div class="npk-label">N</div>
+            </div>
+            <div class="npk-bar-wrap">
+              <div class="npk-bar-track"><div class="npk-bar-fill" id="p-bar" style="height:45%;background:linear-gradient(180deg,#FFA726,#E65100)"></div></div>
+              <div class="npk-label">P</div>
+            </div>
+            <div class="npk-bar-wrap">
+              <div class="npk-bar-track"><div class="npk-bar-fill" id="k-bar" style="height:60%;background:linear-gradient(180deg,#42A5F5,#1565C0)"></div></div>
+              <div class="npk-label">K</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Alerts -->
+      <div class="alerts-section">
+        <div class="section-title">AI Alerts</div>
+        <div id="alerts-container"></div>
+      </div>
+
+      <!-- Field Map -->
+      <div class="field-map-wrap">
+        <div class="field-canvas-wrap card-glass">
+          <div class="field-canvas-title">
+            Field Map — Zone A <span id="field-timestamp" style="font-size:9px;color:var(--text2)">Updated just now</span>
+          </div>
+          <div class="field-grid" id="field-grid"></div>
+          <div class="field-legend">
+            <div class="legend-item"><div class="legend-dot" style="background:#1565C0"></div>Wet</div>
+            <div class="legend-item"><div class="legend-dot" style="background:#4CAF50"></div>Optimal</div>
+            <div class="legend-item"><div class="legend-dot" style="background:#FFA726"></div>Dry</div>
+            <div class="legend-item"><div class="legend-dot" style="background:#8D6E63"></div>Very Dry</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════ YIELD PREDICTION ══════ -->
+    <div class="section" id="sec-ai">
+      <div class="yield-section">
+        <div class="section-title">Yield Prediction AI</div>
+
+        <div class="yield-form card-glass" style="padding:16px;border-radius:16px;">
+          <div class="form-group">
+            <label>Crop Type</label>
+            <select class="form-control" id="pred-crop">
+              <option value="rice">🌾 Rice</option>
+              <option value="wheat">🌿 Wheat</option>
+              <option value="maize">🌽 Maize / Corn</option>
+              <option value="potato">🥔 Potato</option>
+              <option value="tomato">🍅 Tomato</option>
+              <option value="sugarcane">🎋 Sugarcane</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Land Size (acres)</label>
+            <input type="number" class="form-control" id="pred-land" placeholder="e.g. 2.5" min="0.1" max="100" step="0.1">
+          </div>
+          <div class="form-group">
+            <label>Soil Quality</label>
+            <select class="form-control" id="pred-soil">
+              <option value="excellent">⭐ Excellent</option>
+              <option value="good" selected>✅ Good</option>
+              <option value="average">📊 Average</option>
+              <option value="poor">⚠️ Poor</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Irrigation Method</label>
+            <select class="form-control" id="pred-irrig">
+              <option value="drip">💧 Drip Irrigation</option>
+              <option value="sprinkler" selected>🌧 Sprinkler</option>
+              <option value="flood">🌊 Flood</option>
+              <option value="rain">🌦 Rain-fed</option>
+            </select>
+          </div>
+          <button class="predict-btn" onclick="predictYield()"><span>🤖 Generate AI Prediction</span></button>
+        </div>
+
+        <div class="yield-result card-glass" id="yield-result" style="padding:20px;border-radius:16px;margin-top:14px;">
+          <div class="yield-label">Estimated Harvest</div>
+          <div class="yield-number" id="yield-num">0</div>
+          <div class="yield-unit">kg</div>
+          <div style="font-size:11px;color:var(--text2);font-family:var(--mono);margin-top:8px;" id="yield-detail"></div>
+          <div class="yield-graph" id="yield-graph"></div>
+          <div style="display:flex;justify-content:center;gap:16px;margin-top:8px;">
+            <div class="legend-item"><div class="legend-dot" style="background:var(--g2);width:10px;height:10px;border-radius:2px;"></div><span style="font-size:10px;color:var(--text2);font-family:var(--mono)">Previous seasons</span></div>
+            <div class="legend-item"><div class="legend-dot" style="background:var(--g5);width:10px;height:10px;border-radius:2px;"></div><span style="font-size:10px;color:var(--text2);font-family:var(--mono)">AI Predicted</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════ IRRIGATION ══════ -->
+    <div class="section" id="sec-water">
+      <div class="irrigation-section">
+        <div class="section-title">Irrigation Control</div>
+
+        <div class="irrig-status card-glass" style="border-radius:16px;margin-bottom:16px;">
+          <div class="water-icon-big" id="water-icon">💧</div>
+          <div class="irrig-label" id="irrig-status-text">System Standby</div>
+          <div class="water-ripple" id="water-ripple" style="display:none;">
+            <div class="ripple-ring"></div>
+            <div class="ripple-ring"></div>
+            <div class="ripple-ring"></div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:10px;">
+          <div class="toggle-row">
+            <div>
+              <div class="toggle-label">Main Water System</div>
+              <div class="toggle-sub" id="toggle1-sub">Tap to activate</div>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="water-main" onchange="updateWaterStatus()">
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:10px;">
+          <div class="toggle-row">
+            <div>
+              <div class="toggle-label">Zone A Valves</div>
+              <div class="toggle-sub">North sector</div>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="water-zoneA" onchange="updateWaterStatus()">
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:10px;">
+          <div class="toggle-row">
+            <div>
+              <div class="toggle-label">Zone B Valves</div>
+              <div class="toggle-sub">South sector</div>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="water-zoneB" onchange="updateWaterStatus()">
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="card slider-group" style="margin-bottom:10px;">
+          <div class="slider-header">
+            <div class="slider-name">Flow Rate</div>
+            <div class="slider-val" id="flow-val">50 L/min</div>
+          </div>
+          <input type="range" id="flow-range" min="5" max="100" value="50" oninput="document.getElementById('flow-val').textContent=this.value+' L/min'">
+        </div>
+
+        <div class="card slider-group" style="margin-bottom:14px;">
+          <div class="slider-header">
+            <div class="slider-name">Duration</div>
+            <div class="slider-val" id="dur-val">30 min</div>
+          </div>
+          <input type="range" id="dur-range" min="5" max="120" value="30" step="5" oninput="document.getElementById('dur-val').textContent=this.value+' min'">
+        </div>
+
+        <button class="auto-mode-btn" id="auto-mode-btn" onclick="toggleAutoMode()">
+          <span>🤖</span> <span id="auto-mode-text">Enable Auto Mode (AI)</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ══════ STORAGE ══════ -->
+    <div class="section" id="sec-storage">
+      <div class="storage-section">
+        <div class="section-title">Smart Storage</div>
+
+        <div class="storage-add card-glass" style="padding:14px;border-radius:14px;flex-direction:column;gap:10px;margin-bottom:16px;">
+          <div style="display:flex;gap:8px;">
+            <select class="form-control storage-input" id="stor-crop">
+              <option value="Rice 🌾">Rice 🌾</option>
+              <option value="Wheat 🌿">Wheat 🌿</option>
+              <option value="Maize 🌽">Maize 🌽</option>
+              <option value="Potato 🥔">Potato 🥔</option>
+              <option value="Tomato 🍅">Tomato 🍅</option>
+              <option value="Onion 🧅">Onion 🧅</option>
+            </select>
+            <input type="number" class="form-control storage-qty" id="stor-qty" placeholder="Qty(kg)" min="1">
+          </div>
+          <button class="predict-btn" onclick="addStorageItem()" style="width:100%;"><span>+ Add to Storage</span></button>
+        </div>
+
+        <div class="storage-list" id="storage-list"></div>
+      </div>
+    </div>
+
+    <!-- ══════ MARKETPLACE ══════ -->
+    <div class="section" id="sec-market">
+      <div class="market-section">
+        <div class="section-title">Marketplace</div>
+
+        <div class="market-summary">
+          <div class="mkt-stat-card">
+            <div class="mkt-stat-val" id="mkt-revenue">৳0</div>
+            <div class="mkt-stat-label">Earned</div>
+          </div>
+          <div class="mkt-stat-card">
+            <div class="mkt-stat-val" id="mkt-txns">0</div>
+            <div class="mkt-stat-label">Sold</div>
+          </div>
+          <div class="mkt-stat-card">
+            <div class="mkt-stat-val" id="mkt-best">—</div>
+            <div class="mkt-stat-label">Top Item</div>
+          </div>
+        </div>
+
+        <div class="market-list" id="market-list"></div>
+      </div>
+    </div>
+
+    <!-- ══════ PROFILE ══════ -->
+    <div class="section" id="sec-profile">
+      <div class="profile-section">
+        <div class="section-title">My Farm Profile</div>
+        <div class="profile-header card-glass" style="border-radius:16px;">
+          <div class="profile-avatar">KA</div>
+          <div class="profile-name">Karim Ahmed</div>
+          <div class="profile-sub">Farmer · Noakhali, Bangladesh</div>
+        </div>
+
+        <div class="profile-stats">
+          <div class="profile-stat">
+            <div class="profile-stat-val">4.5</div>
+            <div class="profile-stat-label">Acres</div>
+          </div>
+          <div class="profile-stat">
+            <div class="profile-stat-val">3</div>
+            <div class="profile-stat-label">Crops</div>
+          </div>
+          <div class="profile-stat">
+            <div class="profile-stat-val">87</div>
+            <div class="profile-stat-label">Days Active</div>
+          </div>
+        </div>
+
+        <div class="card-glass" style="border-radius:16px;padding:14px;margin-bottom:16px;">
+          <div style="font-size:10px;font-family:var(--mono);color:var(--g5);font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:12px;">Farm Settings</div>
+          <div class="form-group" style="margin-bottom:12px;">
+            <label>Farm Name</label>
+            <input type="text" class="form-control" value="Green Valley Farm" style="background:rgba(255,255,255,0.04);">
+          </div>
+          <div class="form-group" style="margin-bottom:12px;">
+            <label>Primary Crop</label>
+            <select class="form-control" style="background:rgba(255,255,255,0.04);">
+              <option>🌾 Rice</option>
+              <option>🌿 Wheat</option>
+              <option>🌽 Maize</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Alert Threshold — Moisture (%)</label>
+            <div style="display:flex;align-items:center;gap:10px;margin-top:6px;">
+              <input type="range" min="10" max="60" value="30" id="thresh-range" oninput="document.getElementById('thresh-val').textContent=this.value+'%'" style="flex:1;">
+              <span id="thresh-val" class="slider-val" style="min-width:40px;">30%</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="profile-menu">
+          <div class="profile-menu-item"><span class="menu-icon">📊</span><span class="menu-text">Farm Analytics</span><span class="menu-arrow">›</span></div>
+          <div class="profile-menu-item"><span class="menu-icon">🤖</span><span class="menu-text">Robot Management</span><span class="menu-arrow">›</span></div>
+          <div class="profile-menu-item"><span class="menu-icon">🌐</span><span class="menu-text">Language Settings</span><span class="menu-arrow">›</span></div>
+          <div class="profile-menu-item"><span class="menu-icon">🔔</span><span class="menu-text">Notification Preferences</span><span class="menu-arrow">›</span></div>
+          <div class="profile-menu-item"><span class="menu-icon">❓</span><span class="menu-text">Help & Support</span><span class="menu-arrow">›</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════ CHATBOT (in AI section) ══════ -->
+    <div class="section" id="sec-chat">
+      <div class="chat-section">
+        <div class="chat-header">
+          <div class="section-title" style="padding:0;margin-bottom:10px;">AI Farm Assistant</div>
+          <div class="chat-bot-info card-glass" style="border-radius:14px;">
+            <div class="bot-avatar">🤖</div>
+            <div>
+              <div class="bot-name">AgriBot</div>
+              <div class="bot-status">● Online — Analyzing your farm data</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="chat-messages" id="chat-messages">
+          <div class="msg bot">👋 Hello! I'm AgriBot, your AI farming assistant. I can help with soil health, irrigation, crop advice, and market info. How can I help you today?</div>
+        </div>
+
+        <div class="chat-quick-btns">
+          <button class="quick-btn" onclick="sendQuick('Check soil')">🌱 Soil check</button>
+          <button class="quick-btn" onclick="sendQuick('Weather update')">☁️ Weather</button>
+          <button class="quick-btn" onclick="sendQuick('Irrigation advice')">💧 Irrigation</button>
+          <button class="quick-btn" onclick="sendQuick('Fertilizer recommendation')">🌿 Fertilizer</button>
+          <button class="quick-btn" onclick="sendQuick('Pest alert')">🐛 Pests</button>
+          <button class="quick-btn" onclick="sendQuick('Market prices')">📈 Prices</button>
+        </div>
+
+        <div class="chat-input-row">
+          <input type="text" class="chat-input" id="chat-input" placeholder="Ask anything about your farm..." onkeydown="if(event.key==='Enter') sendChat()">
+          <button class="chat-send" onclick="sendChat()">➤</button>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /scroll-area -->
+
+  <!-- BOTTOM NAV -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" onclick="switchTab('home',this)">
+      <div class="nav-icon">🏠</div>
+      <div class="nav-label">Home</div>
+    </button>
+    <button class="nav-btn" onclick="switchTab('ai',this)">
+      <div class="nav-icon">📊</div>
+      <div class="nav-label">Yield AI</div>
+    </button>
+    <button class="nav-btn" onclick="switchTab('chat',this)">
+      <div class="nav-icon">🤖</div>
+      <div class="nav-label">AgriBot</div>
+    </button>
+    <button class="nav-btn" onclick="switchTab('water',this)">
+      <div class="nav-icon">💧</div>
+      <div class="nav-label">Water</div>
+    </button>
+    <button class="nav-btn" onclick="switchTab('storage',this)">
+      <div class="nav-icon">🏚</div>
+      <div class="nav-label">Storage</div>
+    </button>
+    <button class="nav-btn" onclick="switchTab('market',this)">
+      <div class="nav-icon">🛒</div>
+      <div class="nav-label">Market</div>
+    </button>
+    <button class="nav-btn" onclick="switchTab('profile',this)">
+      <div class="nav-icon">👤</div>
+      <div class="nav-label">Profile</div>
+    </button>
+  </nav>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════
+// DATA STORE
+// ═══════════════════════════════════════════════
+const farmData = {
+  moisture: 62,
+  temperature: 29,
+  humidity: 72,
+  npk: { N: 70, P: 45, K: 60 },
+  weather: { icon:'⛅', desc:'Partly Cloudy', temp:29, hum:72, wind:12, rain:15 },
+  alerts: [],
+  storage: [],
+  market: [
+    { id:1, name:'Rice', icon:'🌾', price:42, unit:'kg', demand:'high', priceHistory:[38,40,39,42] },
+    { id:2, name:'Wheat', icon:'🌿', price:35, unit:'kg', demand:'medium', priceHistory:[32,33,35,35] },
+    { id:3, name:'Maize', icon:'🌽', price:28, unit:'kg', demand:'high', priceHistory:[24,26,27,28] },
+    { id:4, name:'Potato', icon:'🥔', price:18, unit:'kg', demand:'low', priceHistory:[20,19,18,18] },
+    { id:5, name:'Tomato', icon:'🍅', price:55, unit:'kg', demand:'high', priceHistory:[48,50,53,55] },
+  ],
+  revenue: 0,
+  transactions: 0,
+  bestItem: '—',
+  autoMode: false,
+};
+
+// ═══════════════════════════════════════════════
+// NAVIGATION
+// ═══════════════════════════════════════════════
+function switchTab(name, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('sec-' + name).classList.add('active');
+  btn.classList.add('active');
+  // Scroll back to top
+  document.querySelector('.scroll-area').scrollTo({top:0, behavior:'smooth'});
+}
+
+// ═══════════════════════════════════════════════
+// REAL-TIME DATA SIMULATION
+// ═══════════════════════════════════════════════
+function fluctuate(val, range, min, max) {
+  const delta = (Math.random() - 0.5) * range * 2;
+  return Math.round(Math.min(max, Math.max(min, val + delta)));
+}
+
+function updateSensors() {
+  farmData.moisture    = fluctuate(farmData.moisture,    2, 15, 95);
+  farmData.temperature = fluctuate(farmData.temperature, 1, 18, 42);
+  farmData.humidity    = fluctuate(farmData.humidity,    2, 30, 95);
+  farmData.npk.N       = fluctuate(farmData.npk.N,       3, 10, 100);
+  farmData.npk.P       = fluctuate(farmData.npk.P,       3, 10, 100);
+  farmData.npk.K       = fluctuate(farmData.npk.K,       3, 10, 100);
+
+  document.getElementById('moisture-val').innerHTML = farmData.moisture + '<span class="sensor-unit">%</span>';
+  document.getElementById('moisture-bar').style.width = farmData.moisture + '%';
+  document.getElementById('temp-val').innerHTML = farmData.temperature + '<span class="sensor-unit">°C</span>';
+  document.getElementById('temp-bar').style.width = (farmData.temperature / 50 * 100) + '%';
+  document.getElementById('humid-val').innerHTML = farmData.humidity + '<span class="sensor-unit">%</span>';
+  document.getElementById('humid-bar').style.width = farmData.humidity + '%';
+
+  document.getElementById('n-bar').style.height = farmData.npk.N + '%';
+  document.getElementById('p-bar').style.height = farmData.npk.P + '%';
+  document.getElementById('k-bar').style.height = farmData.npk.K + '%';
+
+  computeAlerts();
+  updateFieldMap();
+  updateWeather();
+}
+
+function updateWeather() {
+  const weathers = [
+    { icon:'☀️', desc:'Sunny', rain:5 },
+    { icon:'⛅', desc:'Partly Cloudy', rain:15 },
+    { icon:'🌧', desc:'Light Rain', rain:75 },
+    { icon:'🌩', desc:'Thunderstorm', rain:90 },
+    { icon:'🌫', desc:'Foggy', rain:20 },
+  ];
+  if (Math.random() < 0.1) {
+    const w = weathers[Math.floor(Math.random() * weathers.length)];
+    farmData.weather.icon = w.icon;
+    farmData.weather.desc = w.desc;
+    farmData.weather.rain = w.rain;
+  }
+  farmData.weather.temp = farmData.temperature;
+  farmData.weather.hum  = farmData.humidity;
+  farmData.weather.wind = fluctuate(farmData.weather.wind, 2, 0, 50);
+
+  document.getElementById('wx-icon').textContent  = farmData.weather.icon;
+  document.getElementById('wx-temp').innerHTML    = farmData.weather.temp + '<span class="sensor-unit">°C</span>';
+  document.getElementById('wx-desc').textContent  = farmData.weather.desc;
+  document.getElementById('wx-hum').textContent   = farmData.weather.hum + '%';
+  document.getElementById('wx-wind').textContent  = farmData.weather.wind + ' km/h';
+  document.getElementById('wx-rain').textContent  = farmData.weather.rain + '%';
+}
+
+// ═══════════════════════════════════════════════
+// AI RULE-BASED ALERTS
+// ═══════════════════════════════════════════════
+function computeAlerts() {
+  const alerts = [];
+  const d = farmData;
+
+  if (d.moisture < 30)
+    alerts.push({ type:'red', msg:'⚠️ Critical: Soil moisture very low (' + d.moisture + '%). Irrigate immediately!' });
+  else if (d.moisture < 45)
+    alerts.push({ type:'yellow', msg:'💧 Moisture below optimal (' + d.moisture + '%). Consider irrigation soon.' });
+  else
+    alerts.push({ type:'green', msg:'✅ Soil moisture is healthy at ' + d.moisture + '%' });
+
+  if (d.npk.N < 35)
+    alerts.push({ type:'red', msg:'🌿 Nitrogen very low! Apply urea or compost fertilizer.' });
+  else if (d.npk.P < 35)
+    alerts.push({ type:'yellow', msg:'🟡 Phosphorus level dropping. Apply phosphate fertilizer.' });
+
+  if (d.temperature > 38)
+    alerts.push({ type:'red', msg:'🌡️ High heat stress (' + d.temperature + '°C). Increase watering frequency.' });
+
+  if (d.weather.rain > 70)
+    alerts.push({ type:'yellow', msg:'🌧 Heavy rain forecast. Disable irrigation to avoid waterlogging.' });
+
+  if (d.weather.desc === 'Thunderstorm')
+    alerts.push({ type:'red', msg:'⛈ Storm alert! Protect sensitive crops and equipment.' });
+
+  farmData.alerts = alerts;
+  renderAlerts();
+
+  // Auto mode: if AI decides, toggle main water
+  if (farmData.autoMode) {
+    const mainCheck = document.getElementById('water-main');
+    if (d.moisture < 35 && !mainCheck.checked) {
+      mainCheck.checked = true;
+      updateWaterStatus();
+    } else if (d.moisture > 65 && mainCheck.checked) {
+      mainCheck.checked = false;
+      updateWaterStatus();
+    }
+  }
+}
+
+function renderAlerts() {
+  const container = document.getElementById('alerts-container');
+  container.innerHTML = farmData.alerts.map(a =>
+    `<div class="alert-item ${a.type}"><div class="alert-dot"></div>${a.msg}</div>`
+  ).join('');
+}
+
+// ═══════════════════════════════════════════════
+// FIELD MAP
+// ═══════════════════════════════════════════════
+function buildFieldGrid() {
+  const grid = document.getElementById('field-grid');
+  grid.innerHTML = '';
+  for (let i = 0; i < 60; i++) {
+    const cell = document.createElement('div');
+    cell.className = 'field-cell';
+    cell.id = 'fc' + i;
+    grid.appendChild(cell);
+  }
+}
+
+function updateFieldMap() {
+  const base = farmData.moisture;
+  for (let i = 0; i < 60; i++) {
+    const noise = (Math.random() - 0.5) * 30;
+    const val = Math.min(100, Math.max(0, base + noise));
+    let color;
+    if (val > 70)      color = `hsl(210,${60+val*0.3}%,${25+val*0.2}%)`;
+    else if (val > 50) color = `hsl(130,${40+val*0.4}%,${20+val*0.25}%)`;
+    else if (val > 30) color = `hsl(30,${60+val*0.3}%,${20+val*0.25}%)`;
+    else               color = `hsl(20,${40+val}%,${15+val*0.2}%)`;
+    const cell = document.getElementById('fc'+i);
+    if (cell) cell.style.background = color;
+  }
+  document.getElementById('field-timestamp').textContent = 'Updated just now';
+}
+
+// ═══════════════════════════════════════════════
+// YIELD PREDICTION
+// ═══════════════════════════════════════════════
+const cropBaseYield = {
+  rice: 2800, wheat: 2200, maize: 3500, potato: 12000, tomato: 18000, sugarcane: 55000
+};
+const soilMult = { excellent: 1.3, good: 1.0, average: 0.75, poor: 0.5 };
+const irrigMult = { drip: 1.25, sprinkler: 1.1, flood: 0.95, rain: 0.8 };
+
+function predictYield() {
+  const crop   = document.getElementById('pred-crop').value;
+  const land   = parseFloat(document.getElementById('pred-land').value) || 1;
+  const soil   = document.getElementById('pred-soil').value;
+  const irrig  = document.getElementById('pred-irrig').value;
+
+  const moisture_factor = (farmData.moisture > 60 && farmData.moisture < 85) ? 1.1 : (farmData.moisture < 30 ? 0.7 : 1.0);
+  const npk_factor = ((farmData.npk.N + farmData.npk.P + farmData.npk.K) / 300);
+
+  const predicted = Math.round(
+    cropBaseYield[crop] * land * soilMult[soil] * irrigMult[irrig] * moisture_factor * (0.7 + npk_factor * 0.6)
+  );
+
+  const result = document.getElementById('yield-result');
+  result.classList.add('show');
+
+  // Animated counter
+  let count = 0;
+  const target = predicted;
+  const step = Math.ceil(target / 40);
+  const el = document.getElementById('yield-num');
+  const timer = setInterval(() => {
+    count = Math.min(count + step, target);
+    el.textContent = count.toLocaleString();
+    if (count >= target) clearInterval(timer);
+  }, 40);
+
+  document.getElementById('yield-detail').textContent =
+    `Based on current soil moisture (${farmData.moisture}%), NPK levels, and selected inputs`;
+
+  // Graph
+  const seasons = ['S1', 'S2', 'S3', 'S4', 'NOW'];
+  const vals = [
+    predicted * 0.72, predicted * 0.81, predicted * 0.89,
+    predicted * 0.93, predicted
+  ];
+  const maxV = Math.max(...vals);
+  const graphEl = document.getElementById('yield-graph');
+  graphEl.innerHTML = seasons.map((s, i) => {
+    const h = Math.round((vals[i] / maxV) * 70);
+    const isCurrent = i === 4;
+    return `<div class="yield-bar-col">
+      <div class="yield-bar${isCurrent?' current':''}" style="height:${h}px"></div>
+      <div class="yield-bar-label">${s}</div>
+    </div>`;
+  }).join('');
+}
+
+// ═══════════════════════════════════════════════
+// CHATBOT
+// ═══════════════════════════════════════════════
+const chatResponses = [
+  { keys:['soil','check','moisture'], reply: () => '🌱 Current soil moisture is ' + farmData.moisture + '%. ' + (farmData.moisture<35?'⚠️ This is LOW — irrigation is recommended right away!':farmData.moisture<55?'It\'s a bit dry. Consider irrigating soon.':'✅ Moisture is in the optimal range — your crops are happy!') },
+  { keys:['water','irrigat','dry'], reply:()=>`💧 Soil moisture is currently ${farmData.moisture}%. ${farmData.moisture < 40 ? 'Irrigation is urgently needed. Switch to the Water tab to activate your system.' : 'Moisture is acceptable, but monitor closely.'}` },
+  { keys:['weather','rain','forecast'], reply:()=>`${farmData.weather.icon} Today: ${farmData.weather.desc}. Temp: ${farmData.weather.temp}°C, Humidity: ${farmData.weather.hum}%. ${farmData.weather.rain > 60 ? '🌧 Rain is likely — you may not need irrigation today.' : 'No significant rain expected.'}` },
+  { keys:['fertiliz','npk','nutrient'], reply:()=>`🌿 NPK Status — Nitrogen: ${farmData.npk.N}% | Phosphorus: ${farmData.npk.P}% | Potassium: ${farmData.npk.K}%. ${farmData.npk.N<35?'⚠️ Nitrogen is low — apply urea fertilizer.':farmData.npk.P<35?'⚠️ Phosphorus is low — apply DAP fertilizer.':'✅ Nutrient levels are balanced.'}` },
+  { keys:['pest','insect','bug','disease'], reply:'🐛 No active pest alerts detected. Recommend weekly scouting. Watch for aphids and stem borers during humid weather. Use neem oil spray as a preventive measure.' },
+  { keys:['market','price','sell'], reply:()=>`📈 Today\'s top prices: Rice ৳42/kg (HIGH demand), Tomato ৳55/kg (HIGH demand), Wheat ৳35/kg. Visit the Market tab to sell your produce!` },
+  { keys:['yield','harvest','predict'], reply:'📊 Go to the Yield AI tab and enter your crop details for a personalized harvest prediction using our AI model based on your live sensor data!' },
+  { keys:['hello','hi','hey'], reply:'👋 Hello! I\'m AgriBot, your smart farming assistant. Ask me anything about your soil, water, crops, weather, or market prices.' },
+  { keys:['help','what can'], reply:'🤖 I can help with:\n• Soil & moisture analysis\n• Irrigation advice\n• Fertilizer recommendations\n• Weather updates\n• Pest & disease alerts\n• Market prices & selling tips\nJust type your question!' },
+  { keys:['temperature','heat','hot','cold'], reply:()=>`🌡️ Current temperature is ${farmData.temperature}°C. ${farmData.temperature>38?'⚠️ High heat stress detected! Increase irrigation frequency and consider mulching.':farmData.temperature<18?'❄️ Temperature is cool. Reduce watering to prevent root rot.':'✅ Temperature is within a comfortable range for most crops.'}` },
+];
+
+const fallbacks = [
+  '🌾 I\'m analyzing your farm data... Could you rephrase that question?',
+  '🤖 Good question! Try asking about soil, water, fertilizer, pests, weather, or market prices.',
+  '💡 Tip: Use the quick buttons below for common queries!',
+  '📡 Still learning! Ask me about your soil health, irrigation needs, or market prices.',
+];
+
+function getBotReply(msg) {
+  const lower = msg.toLowerCase();
+  for (const r of chatResponses) {
+    if (r.keys.some(k => lower.includes(k))) {
+      return typeof r.reply === 'function' ? r.reply() : r.reply;
+    }
+  }
+  return fallbacks[Math.floor(Math.random() * fallbacks.length)];
+}
+
+function appendMsg(text, role) {
+  const div = document.createElement('div');
+  div.className = 'msg ' + role;
+  div.textContent = text;
+  const container = document.getElementById('chat-messages');
+  container.appendChild(div);
+  container.scrollTop = container.scrollHeight;
+}
+
+function sendChat() {
+  const input = document.getElementById('chat-input');
+  const text = input.value.trim();
+  if (!text) return;
+  appendMsg(text, 'user');
+  input.value = '';
+  setTimeout(() => appendMsg(getBotReply(text), 'bot'), 600 + Math.random() * 400);
+}
+
+function sendQuick(text) {
+  appendMsg(text, 'user');
+  setTimeout(() => appendMsg(getBotReply(text), 'bot'), 500);
+}
+
+// ═══════════════════════════════════════════════
+// IRRIGATION
+// ═══════════════════════════════════════════════
+let autoMode = false;
+
+function updateWaterStatus() {
+  const main = document.getElementById('water-main').checked;
+  const zA   = document.getElementById('water-zoneA').checked;
+  const zB   = document.getElementById('water-zoneB').checked;
+  const icon = document.getElementById('water-icon');
+  const text = document.getElementById('irrig-status-text');
+  const ripple = document.getElementById('water-ripple');
+  const sub = document.getElementById('toggle1-sub');
+
+  if (main) {
+    icon.textContent = '🌊';
+    icon.classList.add('flowing');
+    const zones = [zA && 'Zone A', zB && 'Zone B'].filter(Boolean).join(' + ');
+    text.textContent = `Irrigating${zones ? ' — ' + zones : ''}`;
+    ripple.style.display = 'block';
+    sub.textContent = 'Active — flowing';
+  } else {
+    icon.textContent = '💧';
+    icon.classList.remove('flowing');
+    text.textContent = 'System Standby';
+    ripple.style.display = 'none';
+    sub.textContent = 'Tap to activate';
+  }
+}
+
+function toggleAutoMode() {
+  autoMode = !autoMode;
+  farmData.autoMode = autoMode;
+  const btn = document.getElementById('auto-mode-btn');
+  const txt = document.getElementById('auto-mode-text');
+  if (autoMode) {
+    btn.classList.add('active');
+    txt.textContent = 'Auto Mode ON — AI is controlling';
+  } else {
+    btn.classList.remove('active');
+    txt.textContent = 'Enable Auto Mode (AI)';
+  }
+}
+
+// ═══════════════════════════════════════════════
+// STORAGE
+// ═══════════════════════════════════════════════
+const cropIcons = { 'Rice 🌾':'🌾','Wheat 🌿':'🌿','Maize 🌽':'🌽','Potato 🥔':'🥔','Tomato 🍅':'🍅','Onion 🧅':'🧅' };
+const perishDays = { 'Rice 🌾':180,'Wheat 🌿':150,'Maize 🌽':120,'Potato 🥔':60,'Tomato 🍅':7,'Onion 🧅':45 };
+
+function addStorageItem() {
+  const crop = document.getElementById('stor-crop').value;
+  const qty  = parseInt(document.getElementById('stor-qty').value);
+  if (!qty || qty < 1) { alert('Please enter a valid quantity'); return; }
+
+  const item = {
+    id: Date.now(),
+    crop,
+    qty,
+    icon: cropIcons[crop] || '📦',
+    daysLeft: perishDays[crop] || 30,
+    addedAt: Date.now()
+  };
+  farmData.storage.push(item);
+  renderStorage();
+  document.getElementById('stor-qty').value = '';
+}
+
+function renderStorage() {
+  const list = document.getElementById('storage-list');
+  if (farmData.storage.length === 0) {
+    list.innerHTML = '<div style="text-align:center;padding:32px;color:var(--text2);font-size:13px;">No items in storage yet.</div>';
+    return;
+  }
+
+  list.innerHTML = farmData.storage.map(item => {
+    const elapsed = Math.floor((Date.now() - item.addedAt) / (1000 * 60 * 60 * 24));
+    const remaining = Math.max(0, item.daysLeft - elapsed);
+    let badge, badgeClass;
+    if (remaining <= 3) { badge = 'SELL NOW'; badgeClass = 'sell'; }
+    else if (remaining <= 14) { badge = 'SELL SOON'; badgeClass = 'warn'; }
+    else { badge = 'SAFE'; badgeClass = 'safe'; }
+
+    return `<div class="storage-item card">
+      <div class="storage-crop-icon">${item.icon}</div>
+      <div class="storage-info">
+        <div class="storage-crop-name">${item.crop.replace(/\s[^\s]+$/, '')}</div>
+        <div class="storage-qty-text">${item.qty.toLocaleString()} kg stored</div>
+      </div>
+      <div class="spoilage-wrap">
+        <div class="spoilage-badge ${badgeClass}">${badge}</div>
+        <div class="spoilage-days">${remaining}d left</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// Simulate time passing (every 30s = 1 day of storage)
+setInterval(() => {
+  farmData.storage.forEach(item => {
+    item.addedAt -= 24 * 60 * 60 * 1000; // simulate 1 day
+  });
+  renderStorage();
+}, 30000);
+
+// ═══════════════════════════════════════════════
+// MARKETPLACE
+// ═══════════════════════════════════════════════
+function renderMarket() {
+  const list = document.getElementById('market-list');
+  list.innerHTML = farmData.market.map(item => {
+    const demandColor = { high:'high', medium:'medium', low:'low' }[item.demand];
+    return `<div class="market-item card">
+      <div class="market-crop-icon">${item.icon}</div>
+      <div class="market-info">
+        <div class="market-crop-name">${item.name}</div>
+        <span class="demand-badge ${demandColor}">${item.demand} demand</span>
+      </div>
+      <div class="market-right">
+        <div class="market-price">৳${item.price}/kg</div>
+        <button class="sell-btn" onclick="sellCrop(${item.id})">Sell Now</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function sellCrop(id) {
+  const item = farmData.market.find(i => i.id === id);
+  if (!item) return;
+
+  const qty = Math.floor(Math.random() * 200) + 50;
+  const total = qty * item.price;
+  farmData.revenue += total;
+  farmData.transactions++;
+  farmData.bestItem = item.name;
+
+  document.getElementById('mkt-revenue').textContent = '৳' + farmData.revenue.toLocaleString();
+  document.getElementById('mkt-txns').textContent = farmData.transactions;
+  document.getElementById('mkt-best').textContent = item.name;
+
+  // Slight price fluctuation
+  item.price = Math.max(10, item.price + Math.floor((Math.random() - 0.4) * 5));
+  renderMarket();
+
+  showToast(`✅ Sold ${qty}kg of ${item.name} for ৳${total.toLocaleString()}!`);
+}
+
+// Market price updates
+setInterval(() => {
+  farmData.market.forEach(item => {
+    const change = Math.floor((Math.random() - 0.5) * 4);
+    item.price = Math.max(8, item.price + change);
+  });
+  if (document.getElementById('sec-market').classList.contains('active')) renderMarket();
+}, 8000);
+
+function showToast(msg) {
+  const old = document.querySelector('.toast');
+  if (old) old.remove();
+  const t = document.createElement('div');
+  t.className = 'toast';
+  t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(() => { if (t.parentNode) t.remove(); }, 3100);
+}
+
+// ═══════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════
+buildFieldGrid();
+updateFieldMap();
+computeAlerts();
+renderStorage();
+renderMarket();
+
+// Seed with a couple of storage items
+farmData.storage = [
+  { id:1, crop:'Rice 🌾', qty:800, icon:'🌾', daysLeft:180, addedAt: Date.now() - 20*86400000 },
+  { id:2, crop:'Tomato 🍅', qty:120, icon:'🍅', daysLeft:7, addedAt: Date.now() - 5*86400000 },
+  { id:3, crop:'Potato 🥔', qty:350, icon:'🥔', daysLeft:60, addedAt: Date.now() - 30*86400000 },
+];
+renderStorage();
+
+// Live sensor update every 4 seconds
+setInterval(updateSensors, 4000);
+</script>
+</body>
+</html>
